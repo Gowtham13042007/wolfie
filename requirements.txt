@@ -1,0 +1,17 @@
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-Login
+Werkzeug
+requests
+reportlab
+sendgrid
+APScheduler
+google-auth
+google-auth-oauthlib
+Flask-WTF
+WTForms
+gunicorn
+python-dotenv
+psycopg2-binary
+email-validator

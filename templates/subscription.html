@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subscribe | Wolfie</title>
+
+  <!-- External Resources -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-...hash..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="{{ url_for('static', filename='css/subscription.css') }}" rel="stylesheet">
+
+  <!-- Inline Styles -->
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg px-4" style="background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);">
+      <a class="navbar-brand fw-bold" href="#" style="font-family: 'Audiowide', sans-serif; font-size: 1.4rem; letter-spacing: 1px; color: #38BDF8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 0 20px rgba(56, 189, 248, 0.3);">
+        Wolfie
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation" style="color:#38BDF8">
+  <i class="fas fa-bars" style="color: white; font-size: 1.5rem;"></i>
+</button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item ms-3"><a class="nav-link" aria-current="page" href="{{ url_for('home_page') }}">Home</a></li>
+          <li class="nav-item ms-3"><a class="nav-link" href="{{ url_for('newsblog') }}">NewsBlogs</a></li>
+          <li class="nav-item ms-3"><a class="nav-link active" href="#">Purchase</a></li>
+          <li class="nav-item ms-3"><a class="nav-link" href="{{ url_for('feedback') }}">Feedback</a></li>
+          {% if logged_in %}
+          <li class="nav-item ms-3"><a class="nav-link" href="{{ url_for('signout_page') }}">SignOut</a></li>
+          {% else %}
+          <li class="nav-item ms-3"><a class="nav-link" href="{{ url_for('signin_page') }}">SignIn</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero mb-5 text-center">
+        <h1>Unlock the Power of Wolfie</h1>
+        <p>Experience the future of AI with personalized insights, real-time startup trends, and advanced productivity tools tailored for innovators like you.</p>
+      </section>
+
+      <!-- Pricing Cards -->
+      <section class="pricing-container">
+        
+         <div class="card">
+          <h3>Free</h3>
+          <div class="price">₹0/mo</div>
+          <ul class="features">
+            <li>📝 Get a report of either 300, 500, or 800 words once a month.</li>
+            <li>📰Access the newsblogs in our website</li>
+          </ul>
+          <form method="POST">
+          <button class="btn-subscribe mt-5" type="submit" name="plan" value="Free">🛠️ Get Started</button>
+          </form>
+        </div>
+        
+        <div class="card">
+          <h3>Starter</h3>
+          <div class="price">₹249/mo</div>
+          <ul class="features">
+            <li>📝 Fuel your startup vision with unlimited 300-word reports</li>
+            <li>🌅 Start your day with startup news — straight to your phone</li>
+            <li>📰 Explore comprehensive news coverage</li>
+          </ul>
+          <form method="POST">
+          <button class="btn-subscribe mt-5" type="submit" name="plan" value="Starter">🔥 Get Started</button>
+          </form>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="card highlight">
+          <div class="badge-recommended">  🌟 Recommended</div>
+          <h3>Pro</h3>
+          <div class="price">₹449/mo</div>
+          <ul class="features">
+            <li>⚡ Unlimited 300 and 500-word reports</li>
+            <li>🌐 All the news you care about — every genre, every morning</li>
+            <li>🧠 Deeper insights with AI analysis</li>
+            <li>📥 Instantly download 10 reports/month</li>
+          </ul>
+          <form method="POST">
+          <button class="btn-subscribe" type="submit" name="plan" value="Pro">🚀 Get Started</button>
+          </form>
+        </div>
+
+        <!-- Elite Plan -->
+        <div class="card">
+          <h3>Elite</h3>
+          <div class="price">₹749/mo</div>
+          <ul class="features">
+            <li>🚀 Unlimited 300, 500, and 800-word reports</li>
+            <li>⏰ Real-time alerts + all-genre news</li>
+            <li>📡 Access to global & niche startup trends</li>
+            <li>🧾 Full download access — no limits</li>
+          </ul>
+          <form method="POST">
+          <button class="btn-subscribe" type="submit" name="plan" value="Elite">👑 Get Started</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Features Heading -->
+      <section class="text-center my-5">
+        <h1 class="display-5 fw-bold text-info glowing-heading">Features</h1>
+      </section>
+
+      <!-- Carousel Section -->
+      <section class="wolfie-carousel mt-5">
+  <div id="wolfieCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="carousel-slide" style="background-image: url('static/pexels-cottonbro-4065625.jpg');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Validate Startup Ideas Instantly</h2>
+              <p>Powered by AI insights, validate with clarity and confidence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-slide" style="background-image: url('static/pexels-mikael-blomkvist-6476250.jpg');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Generate Clear Business Reports</h2>
+              <p>Use structured reporting powered by real-time data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-slide" style="background-image: url('static/pexels-leeloothefirst-7873568.jpg');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Access Real-Time Startup News</h2>
+              <p>Curated headlines for founders, investors & innovators.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-slide" style="background-image: url('static/adobe-24943_1280.png');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Download Reports as PDF Files</h2>
+              <p>Easily save your idea validation and reports as shareable PDFs for documentation or team collaboration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-slide" style="background-image: url('static/pexels-cottonbro-5083396.jpg');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Daily Startup Insights via Email</h2>
+              <p>Receive curated startup-related content and tips directly to your inbox every day to stay inspired and informed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-slide" style="background-image: url('static/pexels-rdne-8370814.jpg');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Save Time, Build Smart</h2>
+              <p>Skip complex market research tools — Wolfie.ai simplifies it all into a fast, easy-to-use platform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-slide" style="background-image: url('static/pexels-olly-3778527.jpg');">
+          <div class="carousel-overlay">
+            <div class="carousel-text glass-box">
+              <h2>Reduce Risk, Boost Confidence</h2>
+              <p>Make smarter decisions early with AI-powered validation and insights — avoid common pitfalls.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#wolfieCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#wolfieCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="container mt-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 border-top py-3">
+        <div class="col-md-4 d-flex align-items-center">
+          <span class="mb-3 mb-md-0 text-light">© {{ year }} Company, Inc</span>
+        </div>
+        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+          <li class="ms-3">
+            <a class="text-decoration-none" href="#" aria-label="Instagram">
+              <i class="bi bi-instagram" style="font-size: 1.5rem; color: white;"></i>
+            </a>
+          </li>
+          <li class="ms-3">
+            <a class="text-decoration-none" href="#" aria-label="Facebook">
+              <i class="bi bi-facebook" style="font-size: 1.5rem; color: white;"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

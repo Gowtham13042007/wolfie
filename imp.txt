@@ -1,0 +1,1 @@
+postgresql+psycopg2://wolfie_user:Gowtham$$4@localhost:5432/wolfie_db

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+  <title>Wolfie - Email Inbox</title>
+</head>
+<body style="margin:0;padding:0;background:#0e1621;color:#ffffff;font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0e1621;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;">
+          <!-- Header -->
+          <tr>
+            <td style="padding:20px;background:#0b1220;border-bottom:1px solid #1e2c3a;text-align:center;">
+              <div style="font-size:24px;font-weight:bold;color:#00bfff;letter-spacing:1px;font-family: 'Audiowide'">Wolfie</div>
+            </td>
+          </tr>
+          <!-- Greeting -->
+          <tr>
+            <td style="padding:20px 20px 10px 20px;text-align:center;">
+              <h1 style="margin:0;font-size:24px;color:#38BDF8;">Good morning</h1>
+            </td>
+          </tr>
+          <!-- Date -->
+          <tr>
+            <td style="padding:0 20px 20px 20px;text-align:center;">
+              <div id="dateDisplay" style="font-size:14px;color:#94a3b8;border-bottom:1px solid #334155;display:inline-block;padding-bottom:4px;">
+                {{date}}
+              </div>
+            </td>
+          </tr>
+          <!-- Section Heading -->
+          <tr>
+            <td style="padding:10px 20px 0 20px;">
+              <h2 style="margin:0;font-size:18px;color:#cbd5e1;font-weight:500;border-left:4px solid #38BDF8;padding-left:8px;">Today’s Blogs</h2>
+            </td>
+          </tr>
+          <!-- Blog Cards -->
+          {% for blog in blogs %}
+          <tr>
+            <td style="padding:15px 20px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#15202b;border:1px solid #00bfff;border-radius:8px;">
+                <tr>
+                  <td style="padding:15px;">
+                    <img src="{{blog.image}}" alt="News Image" style="width:100%;border-radius:6px;display:block;" onerror="this.onerror=null; this.src='/static/image_not_available.png';">
+                    <h3 style="margin:10px 0 5px 0;font-size:18px;color:#38BDF8;">{{blog.title}}</h3>
+                    <p style="margin:0 0 10px 0;font-size:14px;color:#cbd5e1;">{{blog.description}}</p>
+                    <a href="" style="display:inline-block;padding:6px 12px;border:1px solid #38BDF8;color:#38BDF8;font-size:14px;text-decoration:none;border-radius:4px;">Read More</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endfor %}
+          <!-- Quote -->
+          <tr>
+            <td style="padding:20px 20px 30px 20px;text-align:center;">
+              <div style="font-size:14px;color:#94a3b8;font-style:italic;border-top:1px dashed #334155;padding-top:10px;">
+                🌞 Start your day with positivity. You are capable of amazing things!
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  <script>
+    const dateElement = document.getElementById("dateDisplay");
+    if (dateElement) {
+      const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const now = new Date();
+      dateElement.textContent = days[now.getDay()] + ", " + now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+    }
+  </script>
+</body>
+</html>

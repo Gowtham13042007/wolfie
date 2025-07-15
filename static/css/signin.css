@@ -1,0 +1,182 @@
+body {
+      background-color: #0F172A;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-wrapper {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 15px 30px rgba(0, 255, 255, 0.15);
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+  
+
+    .form-wrapper:hover {
+  transform: scale(1.015);
+  box-shadow: 0 25px 50px rgba(56, 189, 248, 0.15);
+}
+
+    .form-control:focus {
+      border-color: #00FFFF;
+      box-shadow: 0 0 0 0.2rem rgba(0, 255, 255, 0.25);
+    }
+
+    .form-label {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* Base input field style */
+.form-control {
+  border-radius: 8px;
+  background-color: black;       /* default black background */
+  color: white;                  /* default white text */
+  border: 1px solid #334155;
+  padding-right: 2.75rem;
+}
+
+/* Placeholder color */
+.form-control::placeholder {
+  color: #94A3B8;
+}
+
+/* If user starts typing (placeholder is hidden) */
+.form-control:not(:placeholder-shown) {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* On focus, keep white background and black text if there's text inside */
+.form-control:focus:not(:placeholder-shown) {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* On focus, if field is still empty, show black background */
+.form-control:focus:placeholder-shown {
+  background-color: black;
+  color: white;
+}
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #00FFFF;
+    }
+
+    .btn-primary {
+      background-color: #00FFFF !important;
+      color: #0F172A !important;
+      border: none;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #38BDF8 !important;
+    }
+
+    .btn-outline-primary,
+    .btn-outline-danger {
+      border-radius: 8px;
+      font-weight: 500;
+      color: #FFFFFF;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-outline-primary {
+      border-color: red;
+    }
+
+    .btn-outline-danger {
+      border-color: #1877F2;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: red;
+      border-color: red;
+    }
+
+    .btn-outline-danger:hover {
+      background-color: #1877F2;
+      border-color: #1877F2;
+    }
+
+    .form-check-input:checked {
+      background-color: #38BDF8;
+      border-color: #38BDF8;
+    }
+
+     .btn-outline-danger:hover svg {
+  fill: #ffffff;
+}
+
+    .form-check-label {
+      color: #FFFFFF;
+      margin-left: 0.3rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: #38BDF8;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size:1.75rem;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 576px) {
+  .form-wrapper {
+    padding: 1.5rem 1rem;
+  }
+}
+
+nav {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.navbar-brand {
+  font-family: 'Audiowide', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  color: #38BDF8;
+  text-shadow:
+    0 0 5px #38BDF8,
+    0 0 10px #38BDF8,
+    0 0 20px rgba(56, 189, 248, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+  text-shadow:
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 30px #38BDF8;
+}

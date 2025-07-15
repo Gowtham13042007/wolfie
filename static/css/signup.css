@@ -1,0 +1,260 @@
+/* General Body Styling */
+body {
+  background-color: #0F172A;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FORM WRAPPER */
+.form-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 255, 255, 0.15);
+  max-width: 480px;
+  width: 100%;
+  margin: auto;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  animation: fadeSlideIn 0.6s ease forwards;
+}
+
+.form-wrapper:hover {
+  transform: scale(1.015);
+  box-shadow: 0 25px 50px rgba(56, 189, 248, 0.15);
+}
+
+/* INPUT FIELDS */
+.form-label {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* Base input field style */
+.form-control {
+  border-radius: 8px;
+  background-color: black;       /* default black background */
+  color: white;                  /* default white text */
+  border: 1px solid #334155;
+  padding-right: 2.75rem;
+}
+
+/* Placeholder color */
+.form-control::placeholder {
+  color: #94A3B8;
+}
+
+/* If user starts typing (placeholder is hidden) */
+.form-control:not(:placeholder-shown) {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* On focus, keep white background and black text if there's text inside */
+.form-control:focus:not(:placeholder-shown) {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* On focus, if field is still empty, show black background */
+.form-control:focus:placeholder-shown {
+  background-color: black;
+  color: white;
+}
+
+
+
+/* Toggle Password Icons */
+.password-toggle-btn {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #00FFFF;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #00FFFF !important;
+  color: #0F172A !important;
+  border: none;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.btn-primary:hover {
+  background-color: #38BDF8 !important;
+  color: white !important;
+}
+
+.btn-outline-primary,
+.btn-outline-danger {
+  border-radius: 8px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.btn-outline-primary {
+  border-color: red;
+}
+
+.btn-outline-danger {
+  border-color: #1877F2;
+}
+
+.btn-outline-primary:hover {
+  border-color: red;
+  background-color: red;
+  color: #FFFFFF;
+}
+
+.btn-outline-danger:hover {
+  background-color: #1877F2;
+  border-color: #1877F2;
+  color: #FFFFFF;
+}
+
+.btn-outline-danger:hover svg,
+.btn-outline-primary:hover svg {
+  fill: #ffffff;
+}
+
+/* Terms Link */
+.form-check-label a {
+  color: #38BDF8;
+  text-decoration: none;
+}
+
+.form-check-label a:hover {
+  text-decoration: underline;
+}
+
+/* Checkbox */
+.form-check-input:checked {
+  background-color: #38BDF8;
+  border-color: #38BDF8;
+}
+
+/* IMAGE SIDE */
+.bg-image-right {
+  min-height: 100vh;
+  border-top-left-radius: 40px;
+  border-bottom-left-radius: 40px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Hide right-side on small devices */
+@media (max-width: 991px) {
+  .bg-image-right {
+    display: none;
+  }
+}
+
+/* Heading */
+h2 {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Flash Messages */
+.text-muted a {
+  color: #7C3AED;
+  font-weight: 500;
+}
+
+.text-muted a:hover {
+  text-decoration: underline;
+}
+
+/* Fade-in Slide Animation */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Navbar */
+nav {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.navbar-brand {
+  font-family: 'Audiowide', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  color: #38BDF8;
+  text-shadow: 0 0 5px #38BDF8, 0 0 10px #38BDF8, 0 0 20px rgba(56, 189, 248, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #38BDF8;
+}
+
+/* Background Visual FX */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at center, rgba(0,255,255,0.05) 0%, transparent 80%);
+  z-index: -1;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 60%);
+  filter: blur(80px);
+  z-index: 0;
+}
+
+/* Smooth Transition */
+* {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Fix alignment and spacing */
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  color: #00FFFF;
+  cursor: pointer;
+  font-size: 1.2rem;
+  z-index: 10;
+}
+
+/* Add space for the icon so text doesn't overlap */
+.form-control {
+  padding-right: 2.75rem;
+}
+
+#passwordMismatchMessage {
+  display: none;
+}

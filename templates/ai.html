@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wolfie AI - Validator Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet" />
+  <link href="static/css/ai.css" rel="stylesheet"/>
+  <style>
+  .hidden-error {
+    visibility: hidden;
+  }
+
+  .shown-error {
+    visibility: visible;
+  }
+
+ .invalid-feedback {
+  visibility: hidden;
+  min-height: 1.5rem; /* Set this based on your error font size */
+  font-size: 0.9rem;
+  transition: visibility 0.3s ease-in-out;
+  margin-top: 0.25rem;
+  text-align: center;
+}
+
+.invalid-feedback.visible {
+  visibility: visible;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar px-4 position-absolute top-0 start-0 w-100">
+  <a class="navbar-brand fw-bold" href="#"
+     style="font-family: 'Audiowide', sans-serif !important;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: #38BDF8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 0 20px rgba(56, 189, 248, 0.3); text-decoration: none;">
+    Wolfie
+  </a>
+</nav>
+
+<!-- Carousel -->
+<div id="myCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="7" aria-label="Slide 8"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="8" aria-label="Slide 9"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="9" aria-label="Slide 10"></button>
+  </div>
+
+ <!-- Carousel -->
+ <div class="carousel-inner">
+
+  <!-- Slide 1 -->
+  <div class="carousel-item active bg-slide bg1">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Market Demand</h1>
+        <p>Validate startup concepts in seconds using AI-driven insights.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-1')">More Info</a></p>
+      </div>
+      <div id="toggle-box-1" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-1')">Close</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="carousel-item bg-slide bg2">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Competitive Landscape</h1>
+        <p>Understand your business strength before you build.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-2')">More Info</a></p>
+      </div>
+      <div id="toggle-box-2" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-2')">Close</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="carousel-item bg-slide bg3">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Unique Selling Proposition (USP)</h1>
+        <p>Launch smarter, faster, and with absolute clarity.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-3')">More Info</a></p>
+      </div>
+      <div id="toggle-box-3" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-3')">Close</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item bg-slide bg1">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Monetization Potential</h1>
+        <p>Validate startup concepts in seconds using AI-driven insights.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-4')">More Info</a></p>
+      </div>
+      <div id="toggle-box-4" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-4')">Close</button></p>
+      </div>
+    </div>
+  </div>
+  
+   <div class="carousel-item bg-slide bg2">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Feasibility</h1>
+        <p>Understand your business strength before you build.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-5')">More Info</a></p>
+      </div>
+      <div id="toggle-box-5" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-5')">Close</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item bg-slide bg3">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Growth Potential</h1>
+        <p>Launch smarter, faster, and with absolute clarity.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-6')">More Info</a></p>
+      </div>
+      <div id="toggle-box-6" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-6')">Close</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item bg-slide bg1">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Ideal Customer Personas</h1>
+        <p>Validate startup concepts in seconds using AI-driven insights.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-7')">More Info</a></p>
+      </div>
+      <div id="toggle-box-7" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-7')">Close</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item bg-slide bg2">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Early Validation Methods</h1>
+        <p>Understand your business strength before you build.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-8')">More Info</a></p>
+      </div>
+      <div id="toggle-box-8" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-8')">Close</button></p>
+      </div>
+    </div>
+  </div>
+  
+   <div class="carousel-item bg-slide bg3">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Key Metrics to Track</h1>
+        <p>Launch smarter, faster, and with absolute clarity.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-9')">More Info</a></p>
+      </div>
+      <div id="toggle-box-9" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-9')">Close</button></p>
+      </div>
+    </div>
+  </div>
+ 
+   <div class="carousel-item  bg-slide bg1">
+    <div class="d-flex flex-wrap justify-content-between align-items-stretch w-100 px-5 gap-3">
+      <div class="carousel-caption caption-style">
+        <h1>Final Verdict</h1>
+        <p>Validate startup concepts in seconds using AI-driven insights.</p>
+        <p><a class="btn btn-primary btn-lg rounded-pill" href="javascript:void(0);" onclick="openBox('toggle-box-10')">More Info</a></p>
+      </div>
+      <div id="toggle-box-10" class="toggle-box caption-style d-none">
+        <h1>Detailed Overview</h1>
+        <p>This panel matches the left carousel box in size and style.</p>
+        <p><button class="btn btn-primary btn-lg rounded-pill" onclick="closeBox('toggle-box-10')">Close</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+ 
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+<section class="container d-flex justify-content-center align-items-center py-5">
+  <div class="chatbox-ui-glow w-100" style="max-width: 800px;">
+{% if show_notfollowup %}
+ <form method="POST" id="validator-form" novalidate>
+  {{ form.hidden_tag() }}
+  {{ form.reportlength(hidden=True, id="report-length") }}
+
+  <div id="validator-box">
+    <h2 class="text-center mb-4 fw-bold" style="color: #38BDF8;">🧠 Wolfie AI Validator</h2>
+
+    <!-- Textbox Input -->
+    <div class="mb-4">
+      {{ form.textbox(rows=6, class_="form-control futuristic-input", id="user-text") }}
+      <div id="error-text" class="invalid-feedback text-center">
+        This field is required.
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-center gap-5 flex-wrap mb-3 mt-5">
+
+      <div>
+      <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+        ✅ Validate
+      </button>
+    </div>
+
+
+     <div class="d-flex flex-column align-items-center">
+  <div class="dropdown">
+    <button class="btn btn-select-length btn-lg rounded-pill dropdown-toggle"
+            type="button" data-bs-toggle="dropdown" aria-expanded="false" id="dropdown-button">
+      📏 Select report length
+    </button>
+    <ul class="dropdown-menu">
+      {% for val, label in form.reportlength.choices %}
+        {% if val %}
+          <li>
+            <button class="dropdown-item" type="button" onclick="setLimit('{{ val }}', '{{ label }}')">
+              {{ label }}
+            </button>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+  <div id="error-length" class="text-danger mt-2" style="display: none;">
+    Please select a report length.
+  </div>
+</div>
+</div>
+
+    </div>
+  </div>
+</form>
+
+
+
+  {% else %}
+   <form method="POST" id="follow-up-form">
+  {{ followup_form.hidden_tag() }}
+   <div id="validator-box">
+    <h2 class="text-center mb-4 fw-bold" style="color: #38BDF8;">📝 Follow Questions</h2>
+
+  <!-- Hidden selected question -->
+  {{ followup_form.selected_question(id="selected-question") }}
+
+  <!-- Answer Box -->
+  <div class="mb-3">
+    {{ followup_form.answer_text(class_="form-control", rows=5, id="follow-up-answer-text", readonly=True,placeholder="Solution will be displayed here....") }}
+  </div>
+
+  <div class="d-flex justify-content-center gap-3">
+  <button type="submit" name="action" value="download"class="btn btn-download btn-lg rounded-pill">Download</button>
+  <button type="submit" name="action" value="another_validator"class="btn btn-primary btn-lg rounded-pill">Another Validator</button>
+</div>
+
+  </div>
+</form>
+{% endif %}
+
+  </div>
+</section>
+
+
+ <div class="container">
+  <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+    <div class="col-md-4 d-flex align-items-center">
+     <span class="mb-3 mb-md-0" style="color:white">© {{year}} Company, Inc</span>
+    </div>
+    <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+      <li class="ms-3">
+        <a class="text-decoration-none" href="#" aria-label="Instagram">
+          <i class="bi bi-instagram" style="font-size: 1.5rem; color: white;"></i>
+        </a>
+      </li>
+      <li class="ms-3">
+        <a class="text-decoration-none" href="#" aria-label="Facebook">
+          <i class="bi bi-facebook" style="font-size: 1.5rem; color: white;"></i>
+        </a>
+      </li>
+    </ul>
+  </footer>
+</div>
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+  function openBox(id) {
+  const currentSlide = document.querySelector(".carousel-item.active");
+
+  currentSlide.querySelectorAll(".toggle-box").forEach(box => {
+    if (box.id !== id) box.classList.add("d-none");
+  });
+
+  const toggleBox = currentSlide.querySelector(`#${id}`);
+  const caption = currentSlide.querySelector(".caption-style");
+
+  toggleBox.style.height = `${caption.offsetHeight}px`;
+  toggleBox.classList.remove("d-none");
+}
+
+
+function closeBox(id) {
+  const box = document.getElementById(id);
+  box.classList.add("d-none");
+  box.style.height = "";        
+}
+
+
+window.addEventListener("resize", () => {
+  const openBoxEl = document.querySelector(".toggle-box:not(.d-none)");
+  if (openBoxEl) {
+    const caption = openBoxEl.closest(".carousel-item").querySelector(".caption-style");
+    openBoxEl.style.height = `${caption.offsetHeight}px`;
+  }
+});
+
+document.getElementById("validator-form").addEventListener("submit", function (e) {
+  let isValid = true;
+
+  const textInput = document.getElementById("user-text");
+  const textError = document.getElementById("error-text");
+
+  if (!textInput.value.trim()) {
+    textError.style.display = "block";
+    textInput.classList.add("is-invalid");
+    isValid = false;
+  } else {
+    textError.style.display = "none";
+    textInput.classList.remove("is-invalid");
+  }
+
+  const reportInput = document.getElementById("report-length");
+  const lengthError = document.getElementById("error-length");
+  const dropdownBtn = document.getElementById("dropdown-button");
+
+  if (!reportInput.value.trim()) {
+    lengthError.style.display = "block";
+    dropdownBtn.classList.add("is-invalid");
+    isValid = false;
+  } else {
+    lengthError.style.display = "none";
+    dropdownBtn.classList.remove("is-invalid");
+  }
+
+  if (!isValid) {
+    e.preventDefault();
+  }
+});
+
+function setLimit(val, label) {
+  document.getElementById("report-length").value = val;
+  document.getElementById("dropdown-button").textContent = `📏 ${label}`;
+  document.getElementById("error-length").style.display = "none";
+  document.getElementById("dropdown-button").classList.remove("is-invalid");
+}
+
+
+</script>
+</body>
+</html>
