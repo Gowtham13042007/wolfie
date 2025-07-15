@@ -101,7 +101,7 @@ class BlogBase(DeclarativeBase): pass
 class UserBase(DeclarativeBase): pass
 class FeedbackBase(DeclarativeBase): pass
 
-app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://wolfie_user:Gowtham$$4@localhost:5432/wolfie_db"
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("POSTEGRESQL")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 
