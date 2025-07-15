@@ -18,3 +18,5 @@ email-validator
 google-auth-oauthlib
 openai
 newspaper3k
+lxml[html_clean]
+lxml_html_clean
