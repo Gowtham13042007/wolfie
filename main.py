@@ -101,7 +101,7 @@ class BlogBase(DeclarativeBase): pass
 class UserBase(DeclarativeBase): pass
 class FeedbackBase(DeclarativeBase): pass
 
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("POSTEGRESQL")
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("POSTGRESQL")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 
