@@ -384,23 +384,6 @@ body {
   }
 }
 
-.badge-recommended {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: var(--dark-bg);
-  padding: 0.4rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 800;
-  border-radius: 20px;
-  box-shadow: 0 0 10px var(--glow), 0 0 20px var(--primary);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  z-index: 10;
-  animation: pulseBadge 2s infinite ease-in-out;
-}
 
 @keyframes pulseBadge {
   0% {

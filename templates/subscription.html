@@ -30,6 +30,42 @@
     main {
       flex: 1;
     }
+    
+    .card.highlight {
+  position: relative;
+}
+
+/* Recommended Badge */
+.badge-recommended {
+  position: absolute;
+  top: 0; /* start at the top edge */
+  left: 50%;
+  transform: translate(-50%, -50%); /* vertically center above the card top */
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--dark-bg);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border-radius: 5px;
+  box-shadow: 0 0 10px var(--glow), 0 0 20px var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  z-index: 10;
+  white-space: nowrap;
+  animation: pulseBadge 2s infinite ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .badge-recommended {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    top: 0; /* Keep it at top edge */
+    transform: translate(-50%, -50%); /* Still centered */
+  }
+}
+
+
   </style>
 </head>
 
@@ -239,20 +275,15 @@
     <footer class="container mt-5">
       <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 border-top py-3">
         <div class="col-md-4 d-flex align-items-center">
-          <span class="mb-3 mb-md-0 text-light">© {{ year }} Company, Inc</span>
+          <span class="mb-3 mb-md-0 text-light">© {{year}} Wolfieai. All rights reserved</span>
         </div>
         <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
-          <li class="ms-3">
-            <a class="text-decoration-none" href="#" aria-label="Instagram">
-              <i class="bi bi-instagram" style="font-size: 1.5rem; color: white;"></i>
-            </a>
-          </li>
-          <li class="ms-3">
-            <a class="text-decoration-none" href="#" aria-label="Facebook">
-              <i class="bi bi-facebook" style="font-size: 1.5rem; color: white;"></i>
-            </a>
-          </li>
-        </ul>
+      <li class="ms-3">
+        <a class="text-white text-decoration-none" href="">
+          Contact Us
+        </a>
+      </li>
+    </ul>
       </div>
     </footer>
   </div>
