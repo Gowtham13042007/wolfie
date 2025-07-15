@@ -26,6 +26,16 @@
     main {
       flex: 1;
     }
+
+    /* Remove slow fade/slide animation for the validation icons */
+.was-validated .form-control:valid,
+.was-validated .form-control:invalid {
+  background-position: right calc(0.375em + 0.1875rem) center;
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+  transition: none !important; /* Disables animation */
+}
+
   </style>
 </head>
 <body>
@@ -36,18 +46,30 @@
   <i class="fas fa-bars" style="color: white; font-size: 1.5rem;"></i>
 </button>
       <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
-        <ul class="navbar-nav mb-2 mb-lg-0">
-          <li class="nav-item ms-3"><a class="nav-link" href="{{url_for('home_page')}}">Home</a></li>
-          <li class="nav-item ms-3"><a class="nav-link" href="{{url_for('newsblog')}}">NewsBlogs</a></li>
-          <li class="nav-item ms-3"><a class="nav-link" href="{{url_for('subscribe')}}">Purchase</a></li>
-          <li class="nav-item ms-3"><a class="nav-link active" href="">Feedback</a></li>
-          {% if logged_in %}
-          <li class="nav-item ms-3"><a class="nav-link" href="{{url_for('signout_page')}}">SignOut</a></li>
-          {% else %}
-          <li class="nav-item ms-3"><a class="nav-link" href="{{url_for('signin_page')}}">SignIn</a></li>
-          {% endif %}
-        </ul>
-      </div>
+    <ul class="navbar-nav mb-2 mb-lg-0">
+      <li class="nav-item ms-3">
+        <a class="nav-link" aria-current="page" href="{{url_for('home_page')}}">Home</a>
+      </li>
+      <li class="nav-item ms-3">
+        <a class="nav-link" href="{{url_for('newsblog')}}">NewsBlogs</a>
+      </li>
+      <li class="nav-item ms-3">
+        <a class="nav-link" href="{{url_for('subscribe')}}">Purchase</a>
+      </li>
+      <li class="nav-item ms-3">
+        <a class="nav-link active" href="">Feedback</a>
+      </li>
+       {% if logged_in %}
+      <li class="nav-item ms-3">
+         <a class="nav-link" href="{{url_for('signout_page')}}">SignOut</a>
+      </li>
+      {% else %}
+      <li class="nav-item ms-3">
+          <a class="nav-link" href="{{url_for('signin_page')}}">SignIn</a>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
     </nav>
 
     <main>
@@ -62,7 +84,8 @@
         {% endif %}
       {% endwith %}
 
-      <div class="feedback-form mt-5">
+     <div class="container">
+       <div class="feedback-form mt-5 mx-auto px-4 px-md-5">
         <div class="form-title">
           <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 16 16" fill="currentColor">
             <path d="M14 1a1 1 0 0 1 1 1v9.586a1 1 0 0 1-1.707.707L10.586 10H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12z"/>
@@ -111,6 +134,7 @@
       </div>
     </main>
   </div>
+</div>
 
   <footer class="container mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">

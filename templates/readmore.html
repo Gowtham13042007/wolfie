@@ -23,14 +23,14 @@
 </nav>
 
   <section class="container-custom">
-    <h3 class="blog-title"  style="font-size: 2rem;">{{ blog.title }}</h3>
+    <h3 class="blog-title mt-3 mb-3"  style="font-size: 2rem;">{{ blog.title }}</h3>
 
       <img src="{{ blog.image }}" alt="Blog image" class="blog-image" loading="lazy" onerror="this.onerror=null; this.src='/static/image_not_available.png';" />
 
   
 
     <div class="blog-content">
-      {{ blog.description }}
+      {{ blog.content }}
     </div>
 
     <a href="{{ url_for('newsblog') }}" class="back-button" style="text-decoration: none;"> Back to Page</a>

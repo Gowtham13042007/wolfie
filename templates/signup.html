@@ -11,7 +11,6 @@
   <style>
 @media (max-width: 576px) {
   main.container-fluid {
-    /* Ensure enough padding on top and bottom */
     padding-top: 3rem;
     padding-bottom: 3rem;
     min-height: 100vh;
@@ -31,6 +30,15 @@
   }
 }
 
+.form-wrapper {
+  max-width: 500px;
+  background-color: var(--form-bg, #1e293b);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  transition: all 0.3s ease-in-out;
+  animation: fadeInUp 0.6s ease forwards;
+  width: 100%;
+}
 
   </style>
 </head>
@@ -45,12 +53,12 @@
     Wolfie
   </a>
 </nav>
-
+  
 <main class="container-fluid d-flex justify-content-center align-items-center">
   <div class="row w-100">
     <div class="col-lg-6 d-flex align-items-center justify-content-center">
-      <div class="form-wrapper position-relative">
-         {% with messages = get_flashed_messages(with_categories=true) %}
+      <div class="form-wrapper position-relative p-4 p-md-5 mx-auto w-100">
+        {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}
             {% for category, message in messages %}
               <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
@@ -65,98 +73,100 @@
           <i class="bi bi-house-fill"></i>
         </a>
 
-    
         <h2 class="text-center mb-3">Create an Account</h2>
         <p class="text-center text-white">
           Already have an account?
           <a href="{{ url_for('signin_page') }}" style="color: #38BDF8 !important; text-decoration: none;">Sign in</a>
         </p>
 
-        <form method="POST" action="{{ url_for('signup_page') }}" class="needs-validation" novalidate onsubmit="return validateForm(event)">
-  {{ form.hidden_tag() }}
+        <form method="POST" action="{{ url_for('signup_page') }}" class="needs-validation" novalidate id="signupForm">
+          {{ form.hidden_tag() }}
 
-  <div class="row">
-    <div class="col-md-6 mb-3">
-      {{ form.first_name.label(class="form-label") }}
-      {{ form.first_name(class="form-control", id="first_name", placeholder="First Name", required=True, minlength=2) }}
-      <div class="invalid-feedback">Please enter a valid first name.</div>
-      {% for err in form.first_name.errors %}
-        <div class="invalid-feedback d-block">{{ err }}</div>
-      {% endfor %}
-    </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.first_name.label(class="form-label") }}
+              {{ form.first_name(class="form-control", id="first_name", placeholder="First Name", required=True, minlength=2) }}
+              {% for err in form.first_name.errors %}
+                <div class="invalid-feedback d-block">{{ err }}</div>
+              {% endfor %}
+            </div>
 
-    <div class="col-md-6 mb-3">
-      {{ form.last_name.label(class="form-label") }}
-      {{ form.last_name(class="form-control", id="last_name", placeholder="Last Name", required=True, minlength=2) }}
-      <div class="invalid-feedback">Please enter a valid last name.</div>
-      {% for err in form.last_name.errors %}
-        <div class="invalid-feedback d-block">{{ err }}</div>
-      {% endfor %}
-    </div>
-  </div>
+            <div class="col-md-6 mb-3">
+              {{ form.last_name.label(class="form-label") }}
+              {{ form.last_name(class="form-control", id="last_name", placeholder="Last Name", required=True, minlength=2) }}
+              {% for err in form.last_name.errors %}
+                <div class="invalid-feedback d-block">{{ err }}</div>
+              {% endfor %}
+            </div>
+          </div>
 
-  <div class="mb-3">
-    {{ form.email.label(class="form-label") }}
-    {{ form.email(class="form-control", id="email", type="email", placeholder="you@example.com", required=True) }}
-    <div class="invalid-feedback">Enter a valid email address.</div>
-    {% for err in form.email.errors %}
-      <div class="invalid-feedback d-block">{{ err }}</div>
-    {% endfor %}
-  </div>
+          <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control", id="email", type="email", placeholder="you@example.com", required=True) }}
+            <div class="invalid-feedback">Enter a valid email address.</div>
+            {% for err in form.email.errors %}
+              <div class="invalid-feedback d-block">{{ err }}</div>
+            {% endfor %}
+          </div>
 
-  <!-- Password field wrapper -->
-<div class="mb-3 position-relative">
-  {{ form.password.label(class="form-label") }}
-  {{ form.password(class="form-control", id="password", placeholder="Password", oninput="checkPasswordStrength(this.value)", autocomplete="new-password") }}
-  <i class="bi bi-eye-slash password-toggle-btn" id="togglePassword"></i>
-  {% for err in form.password.errors %}
-    <div class="invalid-feedback d-block">{{ err }}</div>
-  {% endfor %}
-</div>
+          <div class="mb-3 position-relative">
+            {{ form.password.label(class="form-label") }}
+            {{ form.password(class="form-control", id="password", placeholder="Password", oninput="checkPasswordStrength(this.value)") }}
+            <i class="bi bi-eye password-toggle-btn" data-target="password" style="cursor:pointer;"></i>
+            {% for err in form.password.errors %}
+              <div class="invalid-feedback d-block">{{ err }}</div>
+            {% endfor %}
+          </div>
 
-<!-- Password strength message (moved outside) -->
-{% if not form.password.errors %}
-  <div class="text-success small" style="margin-top: -8px; margin-bottom: 12px;">
-    Password must be at least 8 characters.
-  </div>
-{% endif %}
+          {% if not form.password.errors %}
+            <div class="text-success small" style="margin-top: -8px; margin-bottom: 12px;">
+              Password must be at least 8 characters.
+            </div>
+          {% endif %}
+
+          <div class="position-relative">
+            {{ form.confirm_password.label(class="form-label") }}
+            {{ form.confirm_password(class="form-control", id="confirmPassword", placeholder="Confirm Password", required=True) }}
+            <i class="bi bi-eye password-toggle-btn" data-target="confirmPassword" style="cursor:pointer;"></i>
+            {% for err in form.confirm_password.errors %}
+              <div class="invalid-feedback d-block">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="invalid-feedback" id="passwordMismatchMessage" style="display: none;" class="mb-2">Passwords do not match.</div>
+
+          <div class="form-check mb-4 mt-3">
+            <input class="form-check-input" type="checkbox" id="terms" style="color:#38BDF8;" required />
+            <label class="form-check-label text-white" for="terms">
+              I agree to the <a href="#">Terms & Conditions</a>
+            </label>
+            <div class="invalid-feedback">You must agree before submitting.</div>
+          </div>
+
+           <div id="formErrorMessage" class="alert alert-danger mt-3 d-none"></div>
+
+          <div class="mb-3" id="otpContainer" style="display: none;">
+            <label class="form-label text-white" for="otpInput">Enter OTP</label>
+            {{ form.otp(class="form-control", id="otpInput", placeholder="Enter the OTP sent to your email") }}
+          </div>
+
+         <button class="btn btn-primary w-100" type="button" id="signupBtn">Sign Up</button>
 
 
-<div class="mb-3 position-relative">
-  {{ form.confirm_password.label(class="form-label") }}
-  {{ form.confirm_password(class="form-control", id="confirmPassword", placeholder="Confirm Password", required=True, autocomplete="new-password") }}
-  <i class="bi bi-eye-slash password-toggle-btn" id="toggleConfirmPassword"></i>
-  {% for err in form.confirm_password.errors %}
-    <div class="invalid-feedback d-block">{{ err }}</div>
-  {% endfor %}
-</div>
-
-<div class="invalid-feedback" id="passwordMismatchMessage" style="display: none;">Passwords do not match.</div>
-
-  <div class="form-check mb-4">
-    <input class="form-check-input" type="checkbox" id="terms" style="color:#38BDF8 !important;"required />
-    <label class="form-check-label text-white" for="terms">
-      I agree to the <a href="#">Terms & Conditions</a>
-    </label>
-    <div class="invalid-feedback">You must agree before submitting.</div>
-  </div>
-
-  <button class="btn btn-primary w-100" type="submit" id="submitBtn">Sign Up</button>
-
-  <div class="text-center mt-4 mb-2 text-white">— or sign up with —</div>
-  <div class="row gx-2">
-    <div class="col">
-      <a href="{{ url_for('login_google') }}" class="btn btn-outline-primary w-100" style="text-decoration: none;">
-         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 533.5 544.3">
-                <path fill="#4285F4" d="M533.5 278.4c0-17.4-1.4-34.5-4.1-51.1H272v96.8h147.4c-6.3 33.9-25 62.6-53.3 81.7v67.6h85.9c50.2-46.3 81.5-114.6 81.5-194.9z"/>
-                <path fill="#34A853" d="M272 544.3c72.6 0 133.6-24.1 178.2-65.2l-85.9-67.6c-23.9 16-54.4 25.5-92.3 25.5-70.9 0-131-47.9-152.4-112.2H30.9v70.8C75.5 475.6 167.6 544.3 272 544.3z"/>
-                <path fill="#FBBC05" d="M119.6 324.8c-9.2-27.6-9.2-57.3 0-84.9V169h-88.7C5.5 216.3 0 246.8 0 278.4s5.5 62.1 30.9 109.4l88.7-70.8z"/>
-                <path fill="#EA4335" d="M272 108.2c39.6 0 75.3 13.6 103.3 40.2l77.4-77.4C405.6 25.3 344.6 0 272 0 167.6 0 75.5 68.7 30.9 169l88.7 70.9c21.4-64.3 81.5-112.2 152.4-112.2z"/>
-              </svg> Google
-      </a>
-    </div>
-  </div>
-</form>
+          <div class="text-center mt-4 mb-2 text-white">— or sign up with —</div>
+          <div class="row gx-2">
+            <div class="col">
+              <a href="{{ url_for('login_google') }}" class="btn btn-outline-primary w-100" style="text-decoration: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 533.5 544.3">
+                  <path fill="#4285F4" d="M533.5 278.4c0-17.4-1.4-34.5-4.1-51.1H272v96.8h147.4c-6.3 33.9-25 62.6-53.3 81.7v67.6h85.9c50.2-46.3 81.5-114.6 81.5-194.9z"/>
+                  <path fill="#34A853" d="M272 544.3c72.6 0 133.6-24.1 178.2-65.2l-85.9-67.6c-23.9 16-54.4 25.5-92.3 25.5-70.9 0-131-47.9-152.4-112.2H30.9v70.8C75.5 475.6 167.6 544.3 272 544.3z"/>
+                  <path fill="#FBBC05" d="M119.6 324.8c-9.2-27.6-9.2-57.3 0-84.9V169h-88.7C5.5 216.3 0 246.8 0 278.4s5.5 62.1 30.9 109.4l88.7-70.8z"/>
+                  <path fill="#EA4335" d="M272 108.2c39.6 0 75.3 13.6 103.3 40.2l77.4-77.4C405.6 25.3 344.6 0 272 0 167.6 0 75.5 68.7 30.9 169l88.7 70.9c21.4-64.3 81.5-112.2 152.4-112.2z"/>
+                </svg> Google
+              </a>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -172,125 +182,117 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Password toggle
-  document.getElementById("togglePassword").addEventListener("click", function () {
-    const pwd = document.getElementById("password");
-    const type = pwd.type === "password" ? "text" : "password";
-    pwd.type = type;
+    // Toggle show/hide password
+document.querySelectorAll(".password-toggle-btn").forEach(function (toggle) {
+  toggle.addEventListener("click", function () {
+    const targetId = this.dataset.target;
+    const input = document.getElementById(targetId);
+    if (!input) return;
+    const isPassword = input.type === "password";
+    input.type = isPassword ? "text" : "password";
     this.classList.toggle("bi-eye");
     this.classList.toggle("bi-eye-slash");
   });
+});
 
-  document.getElementById("toggleConfirmPassword").addEventListener("click", function () {
-    const pwd = document.getElementById("confirmPassword");
-    const type = pwd.type === "password" ? "text" : "password";
-    pwd.type = type;
-    this.classList.toggle("bi-eye");
-    this.classList.toggle("bi-eye-slash");
-  });
+// Password matching on input
+document.getElementById("confirmPassword").addEventListener("input", checkPasswordMatch);
+document.getElementById("password").addEventListener("input", checkPasswordMatch);
 
-  // Client-side validation
-  (function () {
-    'use strict'
-    const forms = document.querySelectorAll('.needs-validation')
-    Array.from(forms).forEach(function (form) {
-      form.addEventListener('submit', function (event) {
-        if (!form.checkValidity()) {
-          event.preventDefault()
-          event.stopPropagation()
-        }
-        form.classList.add('was-validated')
-      }, false)
-    })
-  })()
-
-  // Password strength
-  function checkPasswordStrength(password) {
-    const feedback = document.getElementById("password-strength-text");
-    let strength = "Weak";
-    let color = "red";
-
-    if (password.length > 8 && /[A-Z]/.test(password) && /\d/.test(password)) {
-      strength = "Strong";
-      color = "green";
-    } else if (password.length > 6 && /\d/.test(password)) {
-      strength = "Medium";
-      color = "orange";
-    }
-
-    feedback.textContent = "Password Strength: " + strength;
-    feedback.style.color = color;
-  }
-
-  function validateForm(event) {
-  const form = event.target;
-  const password = document.getElementById("password");
-  const confirmPassword = document.getElementById("confirmPassword");
-  const submitBtn = document.getElementById("submitBtn");
-  const mismatchMsg = document.getElementById("passwordMismatchMessage");
-
-  if (password.value !== confirmPassword.value) {
-    confirmPassword.setCustomValidity("Passwords do not match");
-    mismatchMsg.style.display = "block";
-  } else {
-    confirmPassword.setCustomValidity("");
-    mismatchMsg.style.display = "none";
-  }
-
-  if (!form.checkValidity()) {
-    event.preventDefault();
-    event.stopPropagation();
-    return false;
-  }
-
-  submitBtn.disabled = true;
-  return true;
-}
-
-document.getElementById("confirmPassword").addEventListener("input", () => {
+function checkPasswordMatch() {
   const pwd = document.getElementById("password").value;
   const confirm = document.getElementById("confirmPassword").value;
   const mismatchMsg = document.getElementById("passwordMismatchMessage");
-  if (pwd === confirm) mismatchMsg.style.display = "none";
-});
-
-
-// Email validation (real-time)
-const emailInput = document.getElementById("email");
-const emailFeedback = document.createElement("div");
-emailFeedback.className = "invalid-feedback d-block";
-emailInput.parentElement.appendChild(emailFeedback);
-
-function isValidEmail(email) {
-  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return pattern.test(email);
+  if (pwd === confirm) {
+    mismatchMsg.style.display = "none";
+  } else {
+    mismatchMsg.style.display = "block";
+  }
 }
 
-emailInput.addEventListener("input", function () {
-  const value = emailInput.value;
-  if (!isValidEmail(value)) {
-    emailFeedback.textContent = "Invalid email format.";
-    emailFeedback.style.color = "red";
+function showError(message) {
+  const errorDiv = document.getElementById("formErrorMessage");
+  errorDiv.textContent = message;
+  errorDiv.classList.remove("d-none");
+}
+
+function showMessage(message, type = "success") {
+  const messageBox = document.getElementById("statusMessage");
+  if (messageBox) {
+    messageBox.textContent = message;
+    messageBox.className = `alert alert-${type} mt-3`;
+    messageBox.classList.remove("d-none");
   } else {
-    emailFeedback.textContent = "Looks good!";
-    emailFeedback.style.color = "green";
+    console.log(message);
   }
+}
+
+// Get elements
+const signupBtn = document.getElementById("signupBtn");
+const form = document.getElementById("signupForm");
+const otpContainer = document.getElementById("otpContainer");
+let otpSent = false;
+
+signupBtn.addEventListener("click", function () {
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated");
+    return;
+  }
+
+  signupBtn.disabled = true;
+  signupBtn.textContent = otpSent ? "Verifying..." : "Sending OTP...";
+
+  const formData = new FormData(form);
+  formData.append("otp_step", otpSent ? "verify" : "send");
+
+  fetch("{{ url_for('signup_page') }}", {
+    method: "POST",
+    body: formData,
+    credentials: "same-origin"
+  })
+    .then(response => {
+      const contentType = response.headers.get("content-type");
+      if (contentType && contentType.includes("application/json")) {
+        return response.json();
+      } else {
+        throw new Error("Expected JSON but got something else");
+      }
+    })
+    .then(data => {
+      console.log("Server response:", data);
+
+      if (data.status === "otp_sent") {
+        otpContainer.style.display = "block";
+        signupBtn.textContent = "Verify & Create Account";
+        signupBtn.disabled = false;
+        otpSent = true;
+      } else if (data.status === "otp_verified") {
+        window.location.href = "{{ url_for('signin_page') }}";
+      } else if (data.status === "email_exists") {
+        showError("Email already exists. Please use a different email.");
+        signupBtn.disabled = false;
+        signupBtn.textContent = "Sign Up";
+      } else if (data.status === "invalid_otp") {
+        showError("Invalid OTP. Please try again.");
+        signupBtn.disabled = false;
+        signupBtn.textContent = "Verify & Create Account";
+      } else {
+        showError("Error: " + (data.message || "Unknown error."));
+        signupBtn.disabled = false;
+        signupBtn.textContent = otpSent ? "Verify & Create Account" : "Sign Up";
+      }
+    })
+    .catch(error => {
+      console.error("Fetch error:", error);
+      showError("Something went wrong. Please try again.");
+      signupBtn.disabled = false;
+      signupBtn.textContent = otpSent ? "Verify & Create Account" : "Sign Up";
+    });
 });
 
-setTimeout(function () {
-      var flashMessages = document.getElementById('flash-messages');
-      if (flashMessages) {
-        flashMessages.style.display = 'none';
-      }
-    }, 3000);
-
-
 </script>
 
-
-
-</script>
 </body>
 </html>

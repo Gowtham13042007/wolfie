@@ -36,7 +36,7 @@ body {
 /* Base input field style */
 .form-control {
   border-radius: 8px;
-  background-color: black;       /* default black background */
+  background-color: #0F172A;       /* default black background */
   color: white;                  /* default white text */
   border: 1px solid #334155;
   padding-right: 2.75rem;
@@ -180,3 +180,4 @@ nav {
     0 0 20px #0ff,
     0 0 30px #38BDF8;
 }
+

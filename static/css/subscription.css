@@ -84,7 +84,7 @@ body {
 /* Subscribe Button */
 .btn-subscribe {
   background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: var(--dark-bg);
+  color: white;
   font-weight: 700;
   padding: 0.85rem 1.5rem;
   font-size: 1.1rem;

@@ -56,15 +56,17 @@
 </nav>
 
  <section class="container py-5">
-  <h2 class="text-center glowing-heading mb-5">Latest News</h2>
+  <h2 class="text-center glowing-heading mb-5">Fresh Snapshots</h2>
 
   <div class="news-vertical">
     {% for blog in blogs %}
+    <div class="container">
     <div class="news-card mb-4">
        <img src="{{blog.image}}" alt="News Image" class="news-img mb-3" loading="lazy" onerror="this.onerror=null; this.src='/static/image_not_available.png';">
       <h3>{{blog.title}}</h3>
       <p class="text-secondary">{{blog.description}}</p>
       <a href="{{url_for('readmore',id=blog.id)}}" class="btn btn-sm btn-outline-info readmore-link">Read More</a>
+    </div>
     </div>
     {% endfor %}
 </section>

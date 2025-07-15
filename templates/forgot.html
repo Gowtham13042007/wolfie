@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Reset Password | Wolfie</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet"/>
   <style>
     :root {
       --primary: #38BDF8;
@@ -17,330 +15,286 @@
       --text-light: #F1F5F9;
       --border-color: rgba(255, 255, 255, 0.2);
     }
-
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       background: linear-gradient(135deg, #0F172A, #1E293B);
       color: var(--text-light);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Segoe UI', sans-serif;
-      overflow: hidden;
+      padding: 1rem;
     }
-
     .card-container {
-      width: 400px;
-      height: 400px;
-      perspective: 1500px;
-      position: relative;
-    }
-
-    .card-stage {
       width: 100%;
-      height: 100%;
-      position: absolute;
-      transition: transform 1s;
-      transform-style: preserve-3d;
+      max-width: 500px;
+      margin: auto;
     }
-
-    .card-stage.show-otp { transform: rotateY(-120deg); }
-    .card-stage.show-reset { transform: rotateY(-240deg); }
-
     .card {
-      width: 100%;
-      height: 100%;
       background: var(--glass-bg);
       border: 1px solid var(--border-color);
       border-radius: 20px;
       backdrop-filter: blur(20px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      padding: 30px 25px;
-      position: absolute;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      padding: 2rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      backface-visibility: hidden;
-      transform-origin: center center;
-      transform-style: preserve-3d;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      width: 100%;
     }
-
-    /* Essential: push each card forward in 3D space */
-    .card:nth-child(1) { transform: rotateY(0deg) translateZ(200px); }
-    .card:nth-child(2) { transform: rotateY(120deg) translateZ(200px); }
-    .card:nth-child(3) { transform: rotateY(240deg) translateZ(200px); }
-
-    .card:hover {
-      transform: scale(1.02) translateZ(200px);
-      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.3);
-    }
-
     h4 {
-      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       text-align: center;
       color: var(--primary);
       margin-bottom: 1.5rem;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
     }
-
     .form-label {
       color: var(--text-light);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 1rem;
       margin-bottom: 6px;
     }
-
     .form-control {
       border-radius: 8px;
-      background-color: black;
+      background-color: #0F172A;
       color: white;
       border: 1px solid #334155;
-      padding: 10px;
-      padding-right: 2.75rem;
-      font-size: 0.95rem;
+      padding: 12px;
+      font-size: 1rem;
+      min-height: 48px;
     }
-
     .form-control::placeholder {
       color: #94A3B8;
     }
-
-    .form-control:not(:placeholder-shown) {
-      background-color: white !important;
-      color: black !important;
+    .form-control:focus {
+      border-color: #00FFFF;
+      background-color: white;
+      color: black;
     }
-
-    .form-control:focus:not(:placeholder-shown) {
-      background-color: white !important;
-      color: black !important;
-    }
-
-    .form-control:focus:placeholder-shown {
-      background-color: black;
-      color: white;
-    }
-
     .btn-primary {
       background-color: #00FFFF !important;
       color: #0F172A !important;
-      border: none;
       font-weight: bold;
       border-radius: 10px;
       transition: background-color 0.3s ease;
     }
-
     .btn-primary:hover {
       background-color: #38BDF8 !important;
     }
-
     .password-group {
       position: relative;
     }
-
-    .password-group input {
-      padding-right: 2.5rem;
-    }
-
     .password-toggle-btn {
-      position: absolute;
-      top: 50%;
+      position:absolute;
+      top: 41%;
       right: 1rem;
       transform: translateY(-50%);
       font-size: 1.2rem;
       color: #00FFFF;
       cursor: pointer;
       transition: color 0.3s ease;
-      z-index: 2;
     }
-
     .password-toggle-btn:hover {
       color: #38BDF8;
     }
-
     nav {
       width: 100%;
       padding: 1.2rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      background-color: transparent;
       position: absolute;
       top: 0;
       left: 0;
       z-index: 10;
     }
-
     .navbar-brand {
       font-family: 'Audiowide', sans-serif;
       font-size: 1.4rem;
       letter-spacing: 1.5px;
       color: #38BDF8;
-      text-shadow:
-        0 0 5px #38BDF8,
-        0 0 10px #38BDF8,
-        0 0 20px rgba(56, 189, 248, 0.6);
-      transition: transform 0.3s ease;
+      text-shadow: 0 0 10px rgba(56,189,248,0.7),0 0 20px rgba(56,189,248,0.3);
     }
-
     .navbar-brand:hover {
       transform: scale(1.05);
-      text-shadow:
-        0 0 10px #0ff,
-        0 0 20px #0ff,
-        0 0 30px #38BDF8;
+      text-shadow: 0 0 10px #0ff,0 0 20px #0ff,0 0 30px #38BDF8;
     }
-
     @media (max-width: 480px) {
-      .card-container {
-        width: 95vw;
-        height: auto;
-      }
       .card {
-        padding: 25px;
+        padding: 1.5rem;
+      }
+      .form-control {
+        font-size: 1rem;
+      }
+      h4 {
+        font-size: 1.4rem;
       }
     }
 
+     .form-control,
+    .form-select,
+    textarea {
+      background-color:black;
+      color: #f1f5f9;
+      border: 1px solid var(--input-border);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
 
+    .form-control::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-control:focus,
+    .form-select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.2);
+    }
+
+    .form-control:not(:placeholder-shown) {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* On focus, keep white background and black text if there's text inside */
+.form-control:focus:not(:placeholder-shown) {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* On focus, if field is still empty, show black background */
+.form-control:focus:placeholder-shown {
+  background-color: black;
+  color: white;
+}
+
+ .form-control {
+      border-radius: 8px;
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid #334155;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .form-control::placeholder {
+      color: #94A3B8;
+    }
+    
+    .form-control:focus {
+      border-color: #00FFFF;
+      box-shadow: 0 0 0 0.2rem rgba(0, 255, 255, 0.25);
+    }
   </style>
 </head>
 <body>
 
-  <nav>
-    <a class="navbar-brand fw-bold" href="#">
-      Wolfie
-    </a>
-  </nav>
+<nav>
+  <a class="navbar-brand fw-bold" href=""
+     style="font-family: 'Audiowide', sans-serif !important;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: #38BDF8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 0 20px rgba(56, 189, 248, 0.3); text-decoration: none;">
+    Wolfie
+  </a>
 
-  <div class="card-container">
-    <div class="card-stage" id="cardStage">
-
-      <div class="card">
-        {% if step=="otp" %}
-        <h4>Enter OTP</h4>
-         {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-              </div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
-        <div class="mb-3">
-          <form method="POST" action="{{url_for('otp')}}" class="needs-validation" novalidate>
-            {{otp_form.hidden_tag()}}
-          <label class="form-label">OTP Code</label>
-          {{otp_form.otp(id="otp",class="form-control",placeholder="OTP")}}
-           {% for error in otp_form.otp.errors %}
-              <div class="invalid-feedback d-block">{{ error }}</div>
-            {% endfor %}
-        </div>
-        <button type="submit" class="btn btn-primary w-100 mt-2">Verify OTP</button>
-      </form>
-      </div>
-      
-
-
-      <div class="card">
-         {% elif step=="reset" %}
-  <h4>Reset Password</h4>
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
       {% for category, message in messages %}
         <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
           {{ message }}
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
       {% endfor %}
     {% endif %}
   {% endwith %}
-  <form method="POST" action="{{url_for('reset_password')}}" class="needs-validation" novalidate>
-    {{reset_form.hidden_tag()}}
+</nav>
+<div class="container">
+<div class="card-container">
+  <div class="card">
+    {% if step == "otp" %}
+      <h4>Enter OTP</h4>
+      <form method="POST" action="{{ url_for('otp') }}" novalidate>
+        {{ otp_form.hidden_tag() }}
+        <div class="mb-3">
+          <label class="form-label">OTP Code</label>
+          {{ otp_form.otp(class="form-control", placeholder="OTP") }}
+        </div>
+        <div class="mb-2">
+            {% for error in otp_form.otp.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-2">Verify OTP</button>
+      </form>
+   {% elif step == "reset" %}
+  <h4>Reset Password</h4>
+  <form method="POST" action="{{ url_for('reset_password') }}" novalidate>
+    {{ reset_form.hidden_tag() }}
     <div class="mb-3 password-group">
       <label class="form-label">New Password</label>
-      {{reset_form.new_password(type="password",id="newPassword",class="form-control",placeholder="New Password")}}
-      <i class="bi bi-eye-slash password-toggle-btn" id="toggleNewPassword"></i>
+      {{ reset_form.new_password(
+          type="password",
+          id="newPassword",
+          class="form-control" + (" is-invalid" if reset_form.new_password.errors else ""),
+          placeholder="New Password"
+      ) }}
+      <i class="bi bi-eye password-toggle-btn" data-target="newPassword"></i>
     </div>
-    {% for error in reset_form.new_password.errors %}
-      <div class="invalid-feedback d-block" style="margin-top: -8px; margin-bottom: 12px;">{{ error }}</div>
-    {% endfor %}
-    
-    <div>
-    {% if not reset_form.new_password.errors %}
-    <div class="text-success small" style="margin-top: -8px; margin-bottom: 12px;">
-      Password must be at least 8 characters.
+    <div style="margin-top: -0.75rem;">
+       {% for error in reset_form.new_password.errors %}
+        <div class="invalid-feedback d-block mb-2">{{ error }}</div>
+      {% endfor %}
     </div>
-    {% endif %}
-    </div>
-    
-    <div class="mb-3 password-group">
+    <div class="password-group">
       <label class="form-label">Confirm Password</label>
-      {{reset_form.confirm_password(type="password",id="confirmPassword",class="form-control",placeholder="Confirm Password")}}
-      <i class="bi bi-eye-slash password-toggle-btn" id="toggleConfirmPassword"></i>
+      {{ reset_form.confirm_password(
+          type="password",
+          id="confirmPassword",
+          class="form-control" + (" is-invalid" if reset_form.confirm_password.errors else ""),
+          placeholder="Confirm Password"
+      ) }}
+      <i class="bi bi-eye password-toggle-btn" data-target="confirmPassword"></i>
     </div>
-    {% for error in reset_form.confirm_password.errors %}
-      <div class="invalid-feedback d-block" style="margin-top: -8px; margin-bottom: 12px;">{{ error }}</div>
-    {% endfor %}
-    
-    <div class="invalid-feedback" id="passwordMismatchMessage" style="display: none;">
-      Passwords do not match.
+    <div class="margin-top: -0.75rem;">
+      {% for error in reset_form.confirm_password.errors %}
+        <div class="invalid-feedback d-block mb-2">{{ error }}</div>
+      {% endfor %}
     </div>
     <button class="btn btn-primary w-100 mt-2">Reset Password</button>
   </form>
+    {% else %}
+      <h4>Enter Email</h4>
+      <form method="POST" action="{{ url_for('forgot') }}" novalidate>
+        {{ email_form.hidden_tag() }}
+        <div>
+          <label class="form-label">Email</label>
+          {{ email_form.email(type="email", class="form-control" + (" is-invalid" if email_form.email.errors else ""), placeholder="Email") }}
+        </div>
+        <div class="mb-2" style="margin-top:-0.75px;">
+        {% for error in email_form.email.errors %}
+             <div class="invalid-feedback d-block">{{ error }}</div>
+        {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-2">Send OTP</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
 </div>
 
-      
-
-       <div class="card">
-          {% else %}
-        <h4>Enter Email</h4>
-        <form  method="POST" action="{{ url_for('forgot') }}" class="needs-validation" novalidate>
-          {{email_form.hidden_tag() }}
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            {{ email_form.email(
-              type="email",
-              id="email",
-              class="form-control" + (" is-invalid" if email_form.email.errors else ""),
-              placeholder="Email"
-            ) }}
-            {% for error in email_form.email.errors %}
-              <div class="invalid-feedback d-block">{{ error }}</div>
-            {% endfor %}
-          </div>
-          <button type="submit" class="btn btn-primary w-100 mt-2">Send OTP</button>
-        </form>
-      </div>
-      {% endif %}
-
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const toggleNewPassword = document.getElementById("toggleNewPassword");
-    const newPassword = document.getElementById("newPassword");
-    toggleNewPassword.addEventListener("click", function () {
-      const type = newPassword.getAttribute("type") === "password" ? "text" : "password";
-      newPassword.setAttribute("type", type);
-      this.classList.toggle("bi-eye");
-      this.classList.toggle("bi-eye-slash");
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.querySelectorAll(".password-toggle-btn").forEach(toggle => {
+    toggle.addEventListener("click", () => {
+      const input = document.getElementById(toggle.dataset.target);
+      if (input) {
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        toggle.classList.toggle("bi-eye");
+        toggle.classList.toggle("bi-eye-slash");
+      }
     });
-
-    // Toggle Confirm Password
-    const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
-    const confirmPassword = document.getElementById("confirmPassword");
-    toggleConfirmPassword.addEventListener("click", function () {
-      const type = confirmPassword.getAttribute("type") === "password" ? "text" : "password";
-      confirmPassword.setAttribute("type", type);
-      this.classList.toggle("bi-eye");
-      this.classList.toggle("bi-eye-slash");
-    });
-
-    
-
-  </script>
+  });
+</script>
 </body>
 </html>

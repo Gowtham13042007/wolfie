@@ -15,3 +15,6 @@ gunicorn
 python-dotenv
 psycopg2-binary
 email-validator
+google-auth-oauthlib
+openai
+newspaper3k

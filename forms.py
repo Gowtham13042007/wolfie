@@ -15,6 +15,7 @@ class SignUp(FlaskForm):
     email = StringField("Email", validators=[DataRequired(), Email(message="Invalid Email Address")])
     password = PasswordField("Password", validators=[DataRequired(), Length(min=8, message="Password must be at least 8 characters.")])
     confirm_password = PasswordField("Confirm Password", validators=[DataRequired(), EqualTo("password")])
+    otp = StringField("OTP")
     submit = SubmitField("Sign Up")
 
 class FeedBack(FlaskForm):
@@ -38,13 +39,13 @@ class ValidatorForm(FlaskForm):
         })
     reportlength = SelectField(
         'Report Length',
-        choices=[('', '📏 Select report length'),('300', '300 Words'), ('500', '500 Words'), ('800', '800 Words')],
+        choices=[('', '📏 Select report length'),('300', '300 Words'), ('500', '500 Words'), ('700', '700 Words')],
         validators=[DataRequired()]
     )
     validate = SubmitField('Validate', render_kw={"class": "btn btn-primary btn-lg rounded-pill"})
 
 class FollowUpForm(FlaskForm):
-    selected_question = HiddenField("Selected Question")
+    selected_question = SubmitField("Selected Question")
     answer_text = TextAreaField("Answer")
     download = SubmitField("Download")
     another_validator = SubmitField("Another Validator")
@@ -58,7 +59,7 @@ class Otp(FlaskForm):
     submit=SubmitField("submit")
 
 class ForgotPassword(FlaskForm):
-    new_password=StringField("New Password",validators=[DataRequired()])
-    confirm_password=StringField("Confirm Password",validators=[DataRequired(),EqualTo('new_password', message="Passwords must match.")])
-    reset=SubmitField("reset")
+    new_password=PasswordField("New Password",validators=[DataRequired()])
+    confirm_password=PasswordField("Confirm Password",validators=[DataRequired(),EqualTo('new_password', message="Passwords must match.")])
+    reset=SubmitField("Reset Password")
 

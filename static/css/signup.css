@@ -33,7 +33,7 @@ body {
 /* Base input field style */
 .form-control {
   border-radius: 8px;
-  background-color: black;       /* default black background */
+  background-color: #0F172A;       /* default black background */
   color: white;                  /* default white text */
   border: 1px solid #334155;
   padding-right: 2.75rem;
@@ -46,18 +46,21 @@ body {
 
 /* If user starts typing (placeholder is hidden) */
 .form-control:not(:placeholder-shown) {
+   border-color: #00FFFF;
   background-color: white !important;
   color: black !important;
 }
 
 /* On focus, keep white background and black text if there's text inside */
 .form-control:focus:not(:placeholder-shown) {
+   border-color: #00FFFF;
   background-color: white !important;
   color: black !important;
 }
 
 /* On focus, if field is still empty, show black background */
 .form-control:focus:placeholder-shown {
+   border-color: #00FFFF;
   background-color: black;
   color: white;
 }
@@ -258,3 +261,5 @@ body::after {
 #passwordMismatchMessage {
   display: none;
 }
+
+
