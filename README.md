@@ -42,29 +42,29 @@ Paid plans expire after 30 days (checked at download time).
 ### Home
 Landing page with the "Validate Smarter. Build Braver." hero, a Get Started button and a features section.
 
-![Home page](screenshots/home.png)
+![Home page](screenshots/Home.png)
 
 ### AI Validation Report
 The report is displayed as a swipeable carousel, one section per slide, with progress indicators at the bottom.
 
 | Competitive Landscape | Unique Selling Proposition |
 |---|---|
-| ![Competitive Landscape slide](screenshots/report-competitive-landscape.png) | ![USP slide](screenshots/report-usp.png) |
+| ![Competitive Landscape slide](screenshots/Slide%281%29.png) | ![USP slide](screenshots/Slide%282%29.png) |
 
 ### Follow-up Questions
 Pick one of the three AI-suggested questions to get a short answer, then download the report as a PDF or validate another idea.
 
-![Follow-up questions](screenshots/followup.png)
+![Follow-up questions](screenshots/Follow%20Up.png)
 
 ### News Blog
 Daily startup and tech news, with a short summary card for each article and a Read More button.
 
-![News blog](screenshots/newsblog.png)
+![News blog](screenshots/News.png)
 
 ### Article Summary
 AI-generated summary of the full article, with an audio button and a Back to Page link.
 
-![Article summary](screenshots/article.png)
+![Article summary](screenshots/Blog.png)
 
 ---
 
@@ -85,8 +85,10 @@ AI-generated summary of the full article, with an audio button and a Back to Pag
 
 ```
 .
-├── app.py                      # Main application (routes, models, scheduler)
+├── main.py                     # Main application (routes, models, scheduler)
 ├── forms.py                    # WTForms definitions
+├── procfile                    # Process file for deployment
+├── static/                     # CSS, JS and images
 ├── Audiowide-Regular.ttf       # Font used for the PDF brand header
 ├── screenshots/                # Images used in this README
 ├── client_secret_*.json        # Google OAuth client secrets (do NOT commit)
@@ -166,16 +168,16 @@ GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
 
 1. In the [Google Cloud Console](https://console.cloud.google.com/), create an OAuth 2.0 Client ID (type: Web application).
 2. Add `http://127.0.0.1:5000/callback` as an authorized redirect URI.
-3. Download the client secrets JSON into the project root and update the `client_secrets_file` filename in `app.py` to match.
+3. Download the client secrets JSON into the project root and update the `client_secrets_file` filename in `main.py` to match.
 
 ### 4. Set up SendGrid
 
-Verify your sender address in SendGrid and update the `from_email` used in `app.py` (currently hard-coded in the OTP and digest emails).
+Verify your sender address in SendGrid and update the `from_email` used in `main.py` (currently hard-coded in the OTP and digest emails).
 
 ### 5. Run
 
 ```bash
-python app.py
+python main.py
 ```
 
 Tables are created automatically on startup (`db.create_all()`). The app runs at **http://127.0.0.1:5000**, and the scheduler starts alongside it.
