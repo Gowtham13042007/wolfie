@@ -246,10 +246,4 @@ Tables are created automatically on startup (`db.create_all()`). The app runs at
 
 ---
 
-## License
 
-Add your license here (e.g. MIT).
-
-## Author
-
-Built by **Wolfie AI** team. Feedback is welcome through the in-app feedback form.
